@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Symfony - Country API",
+    "description": "CRUD операції для управління країнами у Symfony",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Countries",
+      "item": [
+        {
+          "name": "Get All Countries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8001/api/countries",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8001",
+              "path": ["api", "countries"]
+            },
+            "description": "Отримати всі країни\n\n**Response:** 200 OK\n```json\n{\n  \"success\": true,\n  \"data\": [...],\n  \"count\": 5\n}\n```"
+          }
+        },
+        {
+          "name": "Get Country by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8001/api/countries/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8001",
+              "path": ["api", "countries", "1"]
+            },
+            "description": "Отримати країну за ID\n\n**Parameters:**\n- id (integer): ID країни\n\n**Response:** 200 OK\n```json\n{\n  \"success\": true,\n  \"data\": {...}\n}\n```"
+          }
+        },
+        {
+          "name": "Create Country",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ukraine\",\n  \"code\": \"UKR\",\n  \"capital\": \"Kyiv\",\n  \"population\": 38000000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8001/api/countries",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8001",
+              "path": ["api", "countries"]
+            },
+            "description": "Створити нову країну\n\n**Body (JSON):**\n```json\n{\n  \"name\": \"Ukraine\" (required, string, unique),\n  \"code\": \"UKR\" (required, string, 3 chars, unique),\n  \"capital\": \"Kyiv\" (required, string),\n  \"population\": 38000000 (optional, integer)\n}\n```\n\n**Response:** 201 Created"
+          }
+        },
+        {
+          "name": "Update Country",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"population\": 40000000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8001/api/countries/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8001",
+              "path": ["api", "countries", "1"]
+            },
+            "description": "Оновити країну (частково)\n\n**Parameters:**\n- id (integer): ID країни\n\n**Body (JSON):** (усі поля опціональні)\n```json\n{\n  \"name\": \"Ukraine\",\n  \"code\": \"UKR\",\n  \"capital\": \"Kyiv\",\n  \"population\": 40000000\n}\n```\n\n**Response:** 200 OK"
+          }
+        },
+        {
+          "name": "Delete Country",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8001/api/countries/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8001",
+              "path": ["api", "countries", "1"]
+            },
+            "description": "Видалити країну\n\n**Parameters:**\n- id (integer): ID країни\n\n**Response:** 200 OK"
+          }
+        }
+      ]
+    }
+  ]
+}

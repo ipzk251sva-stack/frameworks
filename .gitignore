@@ -1,0 +1,23 @@
+﻿# Laravel
+laravel/vendor/
+laravel/.env
+laravel/.env.backup
+laravel/node_modules/
+laravel/storage/*.key
+laravel/public/hot
+laravel/public/storage
+
+# Symfony
+symfony/vendor/
+symfony/.env.local
+symfony/.env.*.local
+symfony/var/
+symfony/config/secrets/prod/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
